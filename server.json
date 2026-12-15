@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.didgmltmd/tech-radar",
+  "title": "기술 레이더 (Tech Radar)",
+  "description": "Trending dev tools, AI models and security advisories, explained in Korean. Updated every 10 min.",
+  "version": "1.1.0",
+  "websiteUrl": "https://radar.geuljari.com/agent",
+  "repository": {
+    "url": "https://github.com/didgmltmd/tech-radar-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://radar-mcp.geuljari.com/icon-192.png", "mimeType": "image/png", "sizes": ["192x192"] },
+    { "src": "https://radar-mcp.geuljari.com/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://radar-mcp.geuljari.com/mcp/me"
+    }
+  ]
+}
