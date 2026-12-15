@@ -106,5 +106,3 @@ claude mcp add --transport http tech-radar https://radar-mcp.geuljari.com/mcp/me
 - Tools: `trending`, `search`, `get_item`, `security_alerts`, `check_dependencies`, `briefing`, `topics`, `save`, `saved`, `unsave`.
 - Website: https://radar.geuljari.com
 </details>
-
-<p align="center"><sub>이 저장소에는 MCP 등록소용 안내(<code>server.json</code>)와 이 문서만 있어요. 서버는 Cloudflare Workers에서 돌아요.</sub></p>
