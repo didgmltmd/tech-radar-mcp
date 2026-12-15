@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.didgmltmd/tech-radar",
   "title": "기술 레이더 (Tech Radar)",
-  "description": "Track developer trends, compare tools for your stack and review advisories. Korean by default.",
-  "version": "1.2.0",
+  "description": "Search tech news, papers and MCP servers. Track package growth, releases and advisories.",
+  "version": "1.3.0",
   "websiteUrl": "https://radar.geuljari.com/agent",
   "repository": {
     "url": "https://github.com/didgmltmd/tech-radar-mcp",

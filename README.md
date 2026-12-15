@@ -15,9 +15,9 @@
   <a href="#client-setup"><img src="https://img.shields.io/badge/Setup_guide-All_clients-5B6CF0?style=for-the-badge" alt="Setup guide"></a>
 </p>
 
-[Try it without signing in](#quick-start) · [See real results](#real-results) · [Configure your client](#client-setup) · [Explore all 17 tools](#tools)
+[Try it without signing in](#quick-start) · [See real results](#real-results) · [Configure your client](#client-setup) · [Explore all 21 tools](#tools)
 
-> This guide covers **1.2.0**. Check the version in your client's MCP `initialize` response. Servers running 1.1.0 offer the original ten tools.
+> This guide covers **1.3.0**. Check the version in your client's MCP `initialize` response.
 
 ## Quick start
 
@@ -26,7 +26,7 @@ Add a remote MCP server named `tech-radar` using **Streamable HTTP**. Choose the
 | Access | Server URL | What you can do |
 | --- | --- | --- |
 | Public | `https://radar-mcp.geuljari.com/mcp` | Browse trends, compare tools, get recommendations, and check dependencies without an account. |
-| Personal | `https://radar-mcp.geuljari.com/mcp/me` | Use all 13 public tools, manage shared bookmarks and notes, and get a personal briefing. |
+| Personal | `https://radar-mcp.geuljari.com/mcp/me` | Use all 17 public tools, manage shared bookmarks and notes, and get a personal briefing. |
 
 The install buttons above use the personal endpoint. Sign in with Apple or Google and approve the OAuth connection in your browser. For a quick trial, use the public URL.
 
@@ -88,6 +88,28 @@ In a local test of **1.2.0** using seven days of public data through December 15
 ```
 
 HyperFrames appeared on three consecutive days. The archive had fewer than two cumulative star counts, so the change in stars was unknown. Missing measurements stay `null`.
+
+### 5. Track a package across releases and download statistics
+
+On December 15, 2026, the public server returned these values for `growth` with `{"query":"vite","language":"en"}`.
+
+| Observation | Result |
+| --- | ---: |
+| npm downloads, December 8–14 UTC | 317,389,986 |
+| npm downloads, December 1–7 UTC | 312,239,098 |
+| Change | +1.6% |
+| GitHub stars at 14:29 UTC | 84,500 |
+| GitHub release | [v8.4.4](https://github.com/vitejs/vite/releases/tag/v8.4.4) |
+
+[npm download counts](https://github.com/npm/registry/blob/main/docs/download-counts.md) include repeated installs. Star changes appear once there is an observation seven days earlier. Missing measurements stay blank.
+
+The same session returned the GitHub and npm releases and one recent notice for `project_alerts` with `{"packages":[{"name":"vite","ecosystem":"npm"}]}`. This request omitted the installed version, so the match only identifies a notice to review.
+
+### 6. Look beyond the rankings
+
+`archive_search` with `{"category":"korea","limit":2}` returned [Toss Securities’ article about its LLM gateway](https://toss.tech/article/securities-llm-gateway) and a Naver D2 article on post-quantum cryptography. Pass the returned `next` value as `offset` to continue.
+
+[Explore the archive](https://radar.geuljari.com/explore) or [set up project alerts](https://radar.geuljari.com/explore?tab=watch) on the web. Project selections and read status stay in that browser. The site checks for notices while open. The MCP tool returns results on demand.
 
 ## Project workflows
 
@@ -199,7 +221,11 @@ Choose Streamable HTTP and paste either URL from [Quick start](#quick-start). If
 | Tool | When to use it |
 | --- | --- |
 | `trending` | Browse popular projects, models, and papers. Filter by field or source, such as GitHub, Hacker News, or Hugging Face. |
-| `search` | Find items in the current feed by name, description, or topic. |
+| `search` | Find items in the feed and archive by name, description, or topic. |
+| `archive_search` | Search ranked and unranked items by category and up to 12 keywords. Browse with `limit` and `offset`. |
+| `discover_mcp` | Search recently observed [MCP Registry](https://registry.modelcontextprotocol.io/) listings. Verify the publisher and current status before connecting. |
+| `growth` | Compare weekly npm downloads, GitHub stars and releases for tracked packages. |
+| `project_alerts` | Check up to 100 public package names against tracked releases and current advisories. |
 | `get_item` | Look up an item by ID for its source, Korean explanation, and use cases when available. |
 | `topics` | Compare today's story counts with the usual daily average. |
 | `briefing` | Read the latest morning briefing or pass a date in `YYYY-MM-DD` format. |
