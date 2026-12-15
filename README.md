@@ -1,167 +1,232 @@
 <p align="center">
-  <img src="icon.png" width="112" height="112" alt="기술 레이더">
+  <img src="icon.png" width="96" height="96" alt="Tech Radar">
 </p>
 
-<h1 align="center">기술 레이더 MCP</h1>
+<h1 align="center">Tech Radar MCP</h1>
 
 <p align="center">
-  지금 뜨는 개발 도구·AI 모델·보안 공지를 <b>10분마다</b> 모아 <b>한국어로</b> 정리해 주는 MCP 서버<br>
-  Cursor·VS Code·Claude·ChatGPT·Antigravity·Codex·Gemini CLI 등 MCP를 쓰는 에이전트라면 어디서든 “요즘 뭐가 뜨지?”, “내 의존성 괜찮아?”를 바로 물어볼 수 있어요.
+  Find developer tools, compare options for your stack, and check recent advisories from your editor.<br>
+  The feed refreshes every 10 minutes and links back to the original sources.
 </p>
 
 <p align="center">
-  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=tech-radar&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fradar-mcp.geuljari.com%2Fmcp%2Fme%22%7D"><img src="https://img.shields.io/badge/VS_Code-설치-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code에 설치"></a>
-  <a href="https://cursor.com/en/install-mcp?name=tech-radar&config=eyJ1cmwiOiJodHRwczovL3JhZGFyLW1jcC5nZXVsamFyaS5jb20vbWNwL21lIn0%3D"><img src="https://img.shields.io/badge/Cursor-설치-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Cursor에 설치"></a>
-  <a href="https://radar.geuljari.com/agent"><img src="https://img.shields.io/badge/연결_안내-radar.geuljari.com-5B6CF0?style=for-the-badge" alt="연결 안내"></a>
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=tech-radar&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fradar-mcp.geuljari.com%2Fmcp%2Fme%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
+  <a href="https://cursor.com/en/install-mcp?name=tech-radar&config=eyJ1cmwiOiJodHRwczovL3JhZGFyLW1jcC5nZXVsamFyaS5jb20vbWNwL21lIn0%3D"><img src="https://img.shields.io/badge/Cursor-Install-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
+  <a href="#client-setup"><img src="https://img.shields.io/badge/Setup_guide-All_clients-5B6CF0?style=for-the-badge" alt="Setup guide"></a>
 </p>
 
----
+[Try it without signing in](#quick-start) · [See real results](#real-results) · [Configure your client](#client-setup) · [Explore all 17 tools](#tools)
 
-## 무엇을 하나요
+> This guide covers **1.2.0**. Check the version in your client's MCP `initialize` response. Servers running 1.1.0 offer the original ten tools.
 
-| | |
-|---|---|
-| 🔭 **지금 뜨는 기술** | GitHub 트렌딩·Hacker News·Hugging Face·논문 등에서 반응이 큰 것을 골라, 한 줄 한국어 설명과 함께 |
-| 🔎 **기술 찾기·자세히** | 이름으로 찾고, 무엇인지·왜 좋은지·왜 뜨는지·어디에 쓰는지·해 보기 명령까지 |
-| 🛡️ **보안 알림** | 개발 도구·라이브러리 보안 공지를 위험한 순으로(실제 악용·치명 먼저). 고친 버전과 지금 할 일 |
-| 📦 **내 의존성 점검** | `package.json`·`requirements.txt`를 주면 해당하는 보안 공지만 골라 줌(받은 내용은 저장하지 않음) |
-| ☀️ **아침 브리핑** | 그날 꼭 볼 세 가지와 써 볼 것·지켜볼 것 |
-| ⭐ **내 별표** | 나중에 볼 소식을 메모와 함께 별표하고, 별표한 것에서만 다시 찾기(웹·앱 저장함과 같은 목록) |
+## Quick start
 
-## 이렇게 물어보세요
+Add a remote MCP server named `tech-radar` using **Streamable HTTP**. Choose the URL that fits your workflow.
 
-```text
-요즘 뜨는 AI 에이전트 도구 알려 줘
-이 프로젝트 package.json 보안 점검해 줘
-오늘 아침 브리핑 요약해 줘
-이거 나중에 볼래 — 별표해 두고 "벡터 DB 후보"라고 메모해 줘
-전에 별표한 벡터 DB 후보 다시 보여 줘
-```
+| Access | Server URL | What you can do |
+| --- | --- | --- |
+| Public | `https://radar-mcp.geuljari.com/mcp` | Browse trends, compare tools, get recommendations, and check dependencies without an account. |
+| Personal | `https://radar-mcp.geuljari.com/mcp/me` | Use all 13 public tools, manage shared bookmarks and notes, and get a personal briefing. |
 
-## 연결하기
+The install buttons above use the personal endpoint. Sign in with Apple or Google and approve the OAuth connection in your browser. For a quick trial, use the public URL.
 
-주소: `https://radar-mcp.geuljari.com/mcp/me` (Streamable HTTP)
+Try this prompt in your assistant.
 
-처음 연결하면 브라우저가 열리고, 기술 레이더에 Apple·Google로 로그인한 뒤 **연결하기**를 한 번 누르면 끝나요(MCP OAuth).
+> Show me one project trending on GitHub today. Explain what it does in Korean and link to the repository.
 
-<details>
-<summary><b>VS Code (GitHub Copilot)</b></summary>
+## Real results
 
-위의 **VS Code 설치** 단추를 누르거나, 명령 팔레트에서 `MCP: Add Server` → HTTP → 위 주소.
-</details>
+These excerpts came from the public server on **December 15, 2026 (KST)**. The tool output is in Korean. Rankings and counts change as the feed updates.
 
-<details>
-<summary><b>Cursor</b></summary>
+### 1. Find a project on GitHub Trending
 
-위의 **Cursor 설치** 단추를 누르거나, `~/.cursor/mcp.json`에:
+Call `trending` with `{"source":"github","limit":1}`.
+
+> 기술 레이더 · 지금 뜨는 기술 · GitHub 트렌딩 (2026-12-15T22:16:29+09:00 기준)
+>
+> 1. **HyperFrames** — HTML로 작성하여 MP4 비디오를 만드는 오픈소스 AI 에디터
+>    - id: `github:heygen-com/hyperframes` · GitHub 트렌딩 · 오늘 +3,188★ · AI·모델, AI 에이전트, 프론트엔드
+>    - [원문](https://github.com/heygen-com/hyperframes)
+
+The result includes a one-line summary, the daily star count, and an ID you can use in the next call.
+
+### 2. See where you could use it
+
+Pass that ID to `get_item` with `{"id":"github:heygen-com/hyperframes"}`.
+
+> **어디에 써요**
+>
+> - TikTok/Instagram용 UGC 영상 편집
+> - 멀티 카메라 녹화 기반 팟캐스트 에피소드 편집
+> - 웹사이트 기반 제품 데모 및 튜토리얼 영상 제작
+> - 데이터 시각화 및 차트 애니메이션
+
+One suggested use is creating product demos and tutorials from a website. For a live query, pass the ID from your own result.
+
+### 3. Find topics getting more attention than usual
+
+Call `topics` with `{"limit":2}`.
+
+> 기술 레이더 · 뜨는 주제(평소 대비)
+>
+> 1. **데스크톱·모바일 앱** 오늘 14건 · 평소 3.6건 · +289%
+> 2. **MCP** 오늘 15건 · 평소 4.3건 · +249%
+
+Tech Radar counted 15 MCP stories that day, up 249% from its daily average of 4.3. [Explore topic trends](https://radar.geuljari.com/trends).
+
+### 4. Follow a project over time
+
+In a local test of **1.2.0** using seven days of public data through December 15, 2026 (KST), `trend_history` with `{"id":"github:heygen-com/hyperframes","days":7}` returned these fields.
 
 ```json
-{ "mcpServers": { "tech-radar": { "url": "https://radar-mcp.geuljari.com/mcp/me" } } }
+{
+  "observedDays": 7,
+  "appearances": 3,
+  "streak": 3,
+  "starChange": null
+}
 ```
+
+HyperFrames appeared on three consecutive days. The archive had fewer than two cumulative star counts, so the change in stars was unknown. Missing measurements stay `null`.
+
+## Project workflows
+
+| Ask your assistant | How the server answers |
+| --- | --- |
+| “We use TypeScript. Find tools for editing video.” | `recommend` with `{"stack":["TypeScript"],"goals":["video editing"]}` ranks matching feed entries and shows the terms behind each suggestion. |
+| “Compare two candidates over the last two weeks.” | Pass two to four result IDs in `compare.ids` and set `days` to `14`. Review shared tags, differences, use cases, and days seen. |
+| “What changed since last Friday?” | Pass the date in Korea as `whats_new.since` in `YYYY-MM-DD` format. Save the returned `asOfDate` for the next check. |
+| “What should I read next?” | After sign-in, `personal_briefing` uses your fields and saved topics to surface stories you have not bookmarked. |
+
+Use `language` with `ko` (default), `en`, or `ja` for labels and guidance. Source text, Korean commentary, and personal notes keep their original language. The connected assistant can translate them. Each successful call returns readable text and `structuredContent` with `tool`, `language`, and `data`.
+
+## Client setup
+
+The examples below use the personal URL. For public access, remove `/me` and skip sign-in.
+
+<details>
+<summary><strong>VS Code with GitHub Copilot</strong></summary>
+
+Use the **Install in VS Code** button above, or open the Command Palette, run `MCP: Add Server`, choose **HTTP**, and enter the server URL. Name the server `tech-radar`.
+
 </details>
 
 <details>
-<summary><b>Claude Code</b></summary>
+<summary><strong>Cursor</strong></summary>
+
+Use the **Install in Cursor** button above, or add the server to `~/.cursor/mcp.json`. If you already have an `mcpServers` object, merge the new entry into it.
+
+```json
+{
+  "mcpServers": {
+    "tech-radar": { "url": "https://radar-mcp.geuljari.com/mcp/me" }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
 claude mcp add --transport http tech-radar https://radar-mcp.geuljari.com/mcp/me
 ```
 
-그다음 Claude Code에서 `/mcp` → `tech-radar` → **Authenticate**.
+Run `/mcp` in Claude Code, select `tech-radar`, then choose **Authenticate**.
+
 </details>
 
 <details>
-<summary><b>Claude 앱 (claude.ai · 데스크톱)</b></summary>
+<summary><strong>Claude on the web or desktop</strong></summary>
 
-설정 → 커넥터 → **사용자 지정 커넥터 추가** → 이름 `기술 레이더`, 주소 붙여 넣기 → 추가 → 연결.
+In **Settings → Connectors**, add a custom connector named `Tech Radar`. Enter the server URL, connect, and approve access.
+
 </details>
 
 <details>
-<summary><b>ChatGPT</b></summary>
+<summary><strong>ChatGPT</strong></summary>
 
-ChatGPT에서 **사용자 지정 MCP 서버 추가**(플러그인 또는 설정 → 앱) → 이름 `기술 레이더`, 주소 붙여 넣기, 인증 **OAuth** → 만들기. 사용자 지정 MCP 서버는 유료 요금제에서 쓸 수 있어요.
+In an account or workspace that allows custom MCP apps, add the server under **Settings → Apps**. Enter the server URL and choose **OAuth** for the personal endpoint.
+
 </details>
 
 <details>
-<summary><b>Google Antigravity</b></summary>
-
-에이전트 창의 ⋯ → **MCP 서버 관리** → 원본 설정 보기(`mcp_config.json`)에:
-
-```json
-{ "mcpServers": { "tech-radar": { "serverUrl": "https://radar-mcp.geuljari.com/mcp/me" } } }
-```
-</details>
-
-<details>
-<summary><b>OpenAI Codex</b></summary>
+<summary><strong>Codex</strong></summary>
 
 ```bash
 codex mcp add tech-radar --url https://radar-mcp.geuljari.com/mcp/me
 codex mcp login tech-radar
 ```
 
-Codex CLI·IDE 확장·앱이 같은 설정을 함께 써요.
 </details>
 
 <details>
-<summary><b>Gemini CLI</b></summary>
+<summary><strong>Gemini CLI</strong></summary>
 
 ```bash
 gemini mcp add --transport http tech-radar https://radar-mcp.geuljari.com/mcp/me
 ```
 
-그다음 Gemini CLI에서 `/mcp auth tech-radar`.
+Run `/mcp auth tech-radar` in Gemini CLI to sign in.
+
 </details>
 
 <details>
-<summary><b>Windsurf</b></summary>
+<summary><strong>Google Antigravity and Windsurf</strong></summary>
 
-Cascade 창의 MCP 아이콘 → 설정 열기(`mcp_config.json`)에:
+Open your client's MCP settings and merge this entry into `mcp_config.json`.
 
 ```json
-{ "mcpServers": { "tech-radar": { "serverUrl": "https://radar-mcp.geuljari.com/mcp/me" } } }
+{
+  "mcpServers": {
+    "tech-radar": { "serverUrl": "https://radar-mcp.geuljari.com/mcp/me" }
+  }
+}
 ```
+
 </details>
 
 <details>
-<summary><b>그 밖의 도구 (Zed · JetBrains · Cline · Kiro …)</b></summary>
+<summary><strong>Other MCP clients</strong></summary>
 
-MCP 서버 추가에서 종류를 **HTTP(Streamable HTTP)**로 고르고 위 주소를 넣어요. 로그인 창이 뜨면 **연결하기**. 로그인 창을 못 띄우는 도구는 아래의 로그인 없는 주소를 쓰세요.
+Choose Streamable HTTP and paste either URL from [Quick start](#quick-start). If your client cannot open an OAuth flow, use the public endpoint.
+
 </details>
 
-<details>
-<summary><b>로그인 없이 찾아보기만</b></summary>
+## Tools
 
-`https://radar-mcp.geuljari.com/mcp` 를 쓰면 로그인 없이 찾아보기 도구를 쓸 수 있어요(별표 도구는 로그인해야 써요).
-</details>
+| Tool | When to use it |
+| --- | --- |
+| `trending` | Browse popular projects, models, and papers. Filter by field or source, such as GitHub, Hacker News, or Hugging Face. |
+| `search` | Find items in the current feed by name, description, or topic. |
+| `get_item` | Look up an item by ID for its source, Korean explanation, and use cases when available. |
+| `topics` | Compare today's story counts with the usual daily average. |
+| `briefing` | Read the latest morning briefing or pass a date in `YYYY-MM-DD` format. |
+| `security_alerts` | Browse recent advisories by ecosystem or package, with affected and fixed versions when available. |
+| `check_dependencies` | Check package lists, `package.json`, `package-lock.json` (v1–3), or `requirements.txt` against the current advisory feed. |
+| `trend_history` | Track a topic's daily count or an item's appearances and recorded GitHub stars over 1–30 days. Use either `topic` or `id`. |
+| `whats_new` | Find items new to the observation window, returning items, release announcements, and topic changes since a prior date. |
+| `compare` | Compare two to four IDs with the same observation window, stack, and goals. |
+| `alternatives` | Find candidates with related capabilities. Verify API compatibility before switching. |
+| `recommend` | Provide public stack names, goals, or field IDs for evidence-based suggestions. |
+| `assess_adoption` | Review project fit, observed activity, and available release data. Supply an explicit package and version to include advisory checks. |
+| `personal_briefing` | Get stories based on synced fields and bookmarked items. Add one-time interests if needed. Requires sign-in. |
+| `save` | Bookmark an item by ID with an optional note. Requires sign-in. |
+| `saved` | List bookmarks or search within saved items and notes. Requires sign-in. |
+| `unsave` | Remove a bookmark by ID. Requires sign-in. |
 
-## 도구
+Recommendations use keywords, source descriptions, and topic tags. They cannot verify compatibility or maintenance quality. The archive records feed appearances, so a gap can reflect incomplete collection. A release appears only if it is in the current feed.
 
-| 도구 | 하는 일 |
-|---|---|
-| `trending` | 지금 뜨는 기술·도구·모델 목록(분야·출처로 거르기) |
-| `search` | 이름·설명으로 찾기 |
-| `get_item` | 소식 하나의 한국어 설명 전체 |
-| `security_alerts` | 보안 공지(생태계·패키지로 거르기) |
-| `check_dependencies` | 의존성 목록에서 해당하는 보안 공지 |
-| `briefing` | 아침 브리핑(날짜 지정 가능) |
-| `topics` | 주제별 오늘 소식 수와 평소 대비 증가율 |
-| `save` · `saved` · `unsave` | 내 별표 저장·찾기·풀기(로그인 필요) |
+## Dependency checks and privacy
 
-## 개인정보
+- **Share only what you need.** You can send package names, ecosystems, and installed versions instead of an entire file. Remove credentials, private URLs, and unrelated metadata before submitting a manifest.
+- **Check the scope.** The server compares up to 500 entries per call with the current advisory feed. A version range may differ from what is installed. Use exact installed versions when possible. An overlapping npm range or an unpinned Python requirement needs review. Unsupported version formats remain unresolved. Split inputs larger than 500 entries before calling. A result with no matches only covers the advisories in that feed.
+- **Data handling.** Tech Radar processes stack names, goals, and dependency inputs for the request without saving them. Personal features store account details, bookmarks, and notes. Read the [privacy policy](https://radar.geuljari.com/privacy).
+- **Rate limit.** The service allows 60 requests per minute per IP address. If you receive HTTP 429, wait a minute before retrying.
 
-- 로그인은 별표(저장함·내 분야 연동) 기능에 쓰여요. 로그인 정보(계정 식별값·이메일·이름)와 별표한 소식·메모를 저장해요. 자세한 것은 [개인정보 처리방침](https://radar.geuljari.com/privacy).
-- `check_dependencies`에 준 파일 내용은 그 요청 안에서만 쓰고 저장하지 않아요.
-- 같은 곳에서 1분에 60번 넘게 부르면 잠시 멈춰요.
+## Registry and support
 
----
+Tech Radar is a hosted service. This repository contains the installation guide, icon, and [registry metadata](server.json). The server implementation is maintained separately.
 
-<details>
-<summary><b>English</b></summary>
-
-**Tech Radar** is a remote MCP server that tracks trending developer tools, AI models and security advisories every 10 minutes and explains them in Korean.
-
-- Endpoint: `https://radar-mcp.geuljari.com/mcp/me` (Streamable HTTP, OAuth sign-in with Apple or Google for personal stars). Browse-only without sign-in: `https://radar-mcp.geuljari.com/mcp`.
-- Tools: `trending`, `search`, `get_item`, `security_alerts`, `check_dependencies`, `briefing`, `topics`, `save`, `saved`, `unsave`.
-- Website: https://radar.geuljari.com
-</details>
+[Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.didgmltmd%2Ftech-radar/versions/latest) · [Tech Radar website](https://radar.geuljari.com/) · [Report an issue](https://github.com/didgmltmd/tech-radar-mcp/issues)
