@@ -6,7 +6,7 @@
 
 <p align="center">
   지금 뜨는 개발 도구·AI 모델·보안 공지를 <b>10분마다</b> 모아 <b>한국어로</b> 정리해 주는 MCP 서버<br>
-  코딩 에이전트가 “요즘 뭐가 뜨지?”, “내 의존성 괜찮아?”를 바로 물어볼 수 있어요.
+  Cursor·VS Code·Claude·ChatGPT·Antigravity·Codex·Gemini CLI 등 MCP를 쓰는 에이전트라면 어디서든 “요즘 뭐가 뜨지?”, “내 의존성 괜찮아?”를 바로 물어볼 수 있어요.
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@
 처음 연결하면 브라우저가 열리고, 기술 레이더에 Apple·Google로 로그인한 뒤 **연결하기**를 한 번 누르면 끝나요(MCP OAuth).
 
 <details>
-<summary><b>VS Code</b></summary>
+<summary><b>VS Code (GitHub Copilot)</b></summary>
 
 위의 **VS Code 설치** 단추를 누르거나, 명령 팔레트에서 `MCP: Add Server` → HTTP → 위 주소.
 </details>
@@ -68,6 +68,65 @@ claude mcp add --transport http tech-radar https://radar-mcp.geuljari.com/mcp/me
 ```
 
 그다음 Claude Code에서 `/mcp` → `tech-radar` → **Authenticate**.
+</details>
+
+<details>
+<summary><b>Claude 앱 (claude.ai · 데스크톱)</b></summary>
+
+설정 → 커넥터 → **사용자 지정 커넥터 추가** → 이름 `기술 레이더`, 주소 붙여 넣기 → 추가 → 연결.
+</details>
+
+<details>
+<summary><b>ChatGPT</b></summary>
+
+ChatGPT에서 **사용자 지정 MCP 서버 추가**(플러그인 또는 설정 → 앱) → 이름 `기술 레이더`, 주소 붙여 넣기, 인증 **OAuth** → 만들기. 사용자 지정 MCP 서버는 유료 요금제에서 쓸 수 있어요.
+</details>
+
+<details>
+<summary><b>Google Antigravity</b></summary>
+
+에이전트 창의 ⋯ → **MCP 서버 관리** → 원본 설정 보기(`mcp_config.json`)에:
+
+```json
+{ "mcpServers": { "tech-radar": { "serverUrl": "https://radar-mcp.geuljari.com/mcp/me" } } }
+```
+</details>
+
+<details>
+<summary><b>OpenAI Codex</b></summary>
+
+```bash
+codex mcp add tech-radar --url https://radar-mcp.geuljari.com/mcp/me
+codex mcp login tech-radar
+```
+
+Codex CLI·IDE 확장·앱이 같은 설정을 함께 써요.
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+```bash
+gemini mcp add --transport http tech-radar https://radar-mcp.geuljari.com/mcp/me
+```
+
+그다음 Gemini CLI에서 `/mcp auth tech-radar`.
+</details>
+
+<details>
+<summary><b>Windsurf</b></summary>
+
+Cascade 창의 MCP 아이콘 → 설정 열기(`mcp_config.json`)에:
+
+```json
+{ "mcpServers": { "tech-radar": { "serverUrl": "https://radar-mcp.geuljari.com/mcp/me" } } }
+```
+</details>
+
+<details>
+<summary><b>그 밖의 도구 (Zed · JetBrains · Cline · Kiro …)</b></summary>
+
+MCP 서버 추가에서 종류를 **HTTP(Streamable HTTP)**로 고르고 위 주소를 넣어요. 로그인 창이 뜨면 **연결하기**. 로그인 창을 못 띄우는 도구는 아래의 로그인 없는 주소를 쓰세요.
 </details>
 
 <details>
