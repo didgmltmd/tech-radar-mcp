@@ -15,9 +15,9 @@
   <a href="#client-setup"><img src="https://img.shields.io/badge/Setup_guide-All_clients-5B6CF0?style=for-the-badge" alt="Setup guide"></a>
 </p>
 
-[Try it without signing in](#quick-start) · [See real results](#real-results) · [Configure your client](#client-setup) · [Explore all 21 tools](#tools)
+[Try it without signing in](#quick-start) · [See real results](#real-results) · [Configure your client](#client-setup) · [Explore all 22 tools](#tools)
 
-> This guide covers **1.3.0**. Check the version in your client's MCP `initialize` response.
+> This guide covers **1.4.0**. Check the version in your client's MCP `initialize` response.
 
 ## Quick start
 
@@ -26,7 +26,7 @@ Add a remote MCP server named `tech-radar` using **Streamable HTTP**. Choose the
 | Access | Server URL | What you can do |
 | --- | --- | --- |
 | Public | `https://radar-mcp.geuljari.com/mcp` | Browse trends, compare tools, get recommendations, and check dependencies without an account. |
-| Personal | `https://radar-mcp.geuljari.com/mcp/me` | Use all 17 public tools, manage shared bookmarks and notes, and get a personal briefing. |
+| Personal | `https://radar-mcp.geuljari.com/mcp/me` | Use all 18 public tools, manage shared bookmarks and notes, and get a personal briefing. |
 
 The install buttons above use the personal endpoint. Sign in with Apple or Google and approve the OAuth connection in your browser. For a quick trial, use the public URL.
 
@@ -36,7 +36,15 @@ Try this prompt in your assistant.
 
 ## Real results
 
-These excerpts came from the public server on **December 15, 2026 (KST)**. The tool output is in Korean. Rankings and counts change as the feed updates.
+### Try a package profile without signing in
+
+Call `tech_profile` on the public endpoint with `{"query":"vite","language":"en","compact":true}`.
+
+On December 16, 2026 (KST), version 1.4.0 returned **Vite 8.4.4** as one release with links to both [npm](https://www.npmjs.com/package/vite/v/8.4.4) and [GitHub](https://github.com/vitejs/vite/releases/tag/v8.4.4). The profile also included a recent package advisory. An advisory match by name alone does not establish whether your installed version is affected.
+
+For a bilingual search, call `archive_search` with `{"query":"리액트","limit":20,"compact":true}` and repeat with `React`. Both returned the same 13 items in our December 16 check. Results change as new material arrives. [Try the same search on the web](https://radar.geuljari.com/explore?q=%EB%A6%AC%EC%95%A1%ED%8A%B8).
+
+The earlier examples below were captured on **December 15, 2026 (KST)**.
 
 ### 1. Find a project on GitHub Trending
 
@@ -103,11 +111,11 @@ On December 15, 2026, the public server returned these values for `growth` with 
 
 [npm download counts](https://github.com/npm/registry/blob/main/docs/download-counts.md) include repeated installs. Star changes appear once there is an observation seven days earlier. Missing measurements stay blank.
 
-The same session returned the GitHub and npm releases and one recent notice for `project_alerts` with `{"packages":[{"name":"vite","ecosystem":"npm"}]}`. This request omitted the installed version, so the match only identifies a notice to review.
+The 1.3.0 session returned separate GitHub and npm entries and one recent notice for `project_alerts` with `{"packages":[{"name":"vite","ecosystem":"npm"}]}`. This request omitted the installed version, so the match only identifies a notice to review.
 
 ### 6. Look beyond the rankings
 
-`archive_search` with `{"category":"korea","limit":2}` returned [Toss Securities’ article about its LLM gateway](https://toss.tech/article/securities-llm-gateway) and a Naver D2 article on post-quantum cryptography. Pass the returned `next` value as `offset` to continue.
+`archive_search` with `{"category":"korea","limit":2}` returned [Toss Securities’ article about its LLM gateway](https://toss.tech/article/securities-llm-gateway) and a Naver D2 article on post-quantum cryptography. Pass the returned `cursor` to continue from the last result, even as new items arrive.
 
 [Explore the archive](https://radar.geuljari.com/explore) or [set up project alerts](https://radar.geuljari.com/explore?tab=watch) on the web. Project selections and read status stay in that browser. The site checks for notices while open. The MCP tool returns results on demand.
 
@@ -222,8 +230,9 @@ Choose Streamable HTTP and paste either URL from [Quick start](#quick-start). If
 | --- | --- |
 | `trending` | Browse popular projects, models, and papers. Filter by field or source, such as GitHub, Hacker News, or Hugging Face. |
 | `search` | Find items in the feed and archive by name, description, or topic. |
-| `archive_search` | Search ranked and unranked items by category and up to 12 keywords. Browse with `limit` and `offset`. |
+| `archive_search` | Search ranked and unranked items by category and up to 12 keywords. Browse with `limit` and `cursor`. |
 | `discover_mcp` | Search recently observed [MCP Registry](https://registry.modelcontextprotocol.io/) listings. Verify the publisher and current status before connecting. |
+| `tech_profile` | Look up tracked releases, weekly downloads, stars, relevant reading and recent advisories for a package. Supply an optional installed `version`. |
 | `growth` | Compare weekly npm downloads, GitHub stars and releases for tracked packages. |
 | `project_alerts` | Check up to 100 public package names against tracked releases and current advisories. |
 | `get_item` | Look up an item by ID for its source, Korean explanation, and use cases when available. |
@@ -242,7 +251,9 @@ Choose Streamable HTTP and paste either URL from [Quick start](#quick-start). If
 | `saved` | List bookmarks or search within saved items and notes. Requires sign-in. |
 | `unsave` | Remove a bookmark by ID. Requires sign-in. |
 
-Recommendations use keywords, source descriptions, and topic tags. They cannot verify compatibility or maintenance quality. The archive records feed appearances, so a gap can reflect incomplete collection. A release appears only if it is in the current feed.
+Use `compact: true` with `search`, `archive_search`, `discover_mcp`, or `tech_profile` to reduce response size. English and Korean aliases cover common technologies and concepts. Package inputs in `project_alerts` should use the published package name and ecosystem.
+
+Recommendations use keywords, source descriptions, and topic tags. They cannot verify compatibility or maintenance quality. The archive records feed appearances, so a gap can reflect incomplete collection. Package profiles cover a curated set of projects. An untracked package can still have related articles or advisories.
 
 ## Dependency checks and privacy
 
